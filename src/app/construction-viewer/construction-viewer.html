@@ -1,0 +1,70 @@
+<h2 class="sr-only">Construction site 3D viewer with machine list</h2>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="site-badge">SITE A-01</span>
+      <h1 class="sidebar-title">Equipment</h1>
+      <p class="sidebar-sub">{{ machines.length }} machines on site</p>
+    </div>
+
+    <div class="machine-list">
+      <div
+        *ngFor="let m of machines"
+        class="machine-card"
+        [class.active]="selectedMachine === m.sceneId"
+        (click)="focusMachine(m)"
+      >
+        <div class="machine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <ng-container *ngIf="m.type === 'bulldozer'">
+              <rect x="2" y="13" width="20" height="5" rx="1"/>
+              <path d="M5 13V9a1 1 0 0 1 1-1h8l3 4"/>
+              <circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>
+            </ng-container>
+            <ng-container *ngIf="m.type === 'crane'">
+              <path d="M12 2v20M2 12h10M12 5l8 4-8 4"/>
+              <rect x="9" y="18" width="6" height="4" rx="0.5"/>
+            </ng-container>
+          </svg>
+        </div>
+        <div class="machine-info">
+          <p class="machine-name">{{ m.name }}</p>
+          <p class="machine-model">{{ m.model }}</p>
+          <p class="machine-coords">
+            <span class="coord-label">X</span>{{ m.position.x }}&nbsp;
+            <span class="coord-label">Y</span>{{ m.position.y }}&nbsp;
+            <span class="coord-label">Z</span>{{ m.position.z }}
+          </p>
+        </div>
+        <div class="machine-status" [class]="'status-' + m.status">
+          {{ m.status }}
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer" *ngIf="selectedMachine">
+      <p class="selected-label">Selected</p>
+      <p class="selected-name">{{ selectedMachine }}</p>
+    </div>
+  </aside>
+
+  <!-- 3D Viewer -->
+  <div class="viewer-wrap">
+    <div #rendererContainer class="viewer"></div>
+
+    <div class="viewer-hud">
+      <span class="hud-item">
+        <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="currentColor" opacity="0.8"/></svg>
+        Drag to orbit
+      </span>
+      <span class="hud-item">Scroll to zoom</span>
+      <span class="hud-item">Click to select</span>
+    </div>
+
+    <div class="viewer-badge" *ngIf="selectedMachine">
+      {{ selectedMachine }}
+    </div>
+  </div>
+</div>
