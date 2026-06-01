@@ -1,59 +1,119 @@
-# ConstructionViewer
+<img width="1907" height="822" alt="image" src="https://github.com/user-attachments/assets/f773333a-4960-49b4-be42-6548c262d1e5" /># Construction Site 3D Viewer
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+A simple 3D construction site visualization built with Angular and Three.js.
 
-## Development server
+The application renders construction equipment such as bulldozers and cranes in an interactive 3D environment. Users can navigate the scene, select machines, and focus the camera on individual equipment through the sidebar.
 
-To start a local development server, run:
+## Features
+
+* Interactive 3D scene using Three.js
+* Orbit camera controls
+
+  * Rotate
+  * Pan
+  * Zoom
+* GLTF/GLB model loading
+* Machine selection through:
+
+  * Sidebar
+  * Direct click in 3D scene
+* Camera focus on selected equipment
+* Construction site environment
+
+  * Ground plane
+  * Grid helper
+  * Lighting setup
+* Responsive viewer
+
+## Technologies Used
+
+* Angular
+* TypeScript
+* Three.js
+* GLTFLoader
+* OrbitControls
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── construction-viewer/
+│   │   ├── construction-viewer.ts
+│   │   ├── construction-viewer.html
+│   │   └── construction-viewer.css
+│
+├── assets/
+│   └── models/
+│       ├── Bulldozer.glb
+│       └── crane-lift.glb
+```
+
+## Controls
+
+| Action         | Control            |
+| -------------- | ------------------ |
+| Rotate Scene   | Left Mouse Drag    |
+| Pan Camera     | Right Mouse Drag   |
+| Zoom           | Mouse Wheel        |
+| Select Machine | Click Machine      |
+| Focus Machine  | Click Machine Card |
+
+## Screenshots
+
+### Main Viewer
+
+<img width="1907" height="822" alt="image" src="https://github.com/user-attachments/assets/c4c4acad-2b47-4880-a951-327024ba279b" />
+
+
+### Focused Equipment View
+
+<img width="1918" height="848" alt="image" src="https://github.com/user-attachments/assets/24d73324-a8f0-4c56-8788-7e1f2d4b4a3f" />
+
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the application:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Future Enhancements
 
-```bash
-ng generate --help
-```
+* Equipment status indicators
+* Real-time machine telemetry
+* Animated machinery
+* Construction progress visualization
+* Digital twin integration
+* Mini-map navigation
+* Measurement tools
+* Model metadata panel
 
-## Building
+## Learning Objectives
 
-To build the project run:
+This project was created to explore:
 
-```bash
-ng build
-```
+* Three.js fundamentals
+* Angular integration with WebGL
+* Camera controls and scene navigation
+* GLTF model loading
+* Raycasting and object selection
+* Digital Twin visualization concepts
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Author
+Sanad Soman
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Created as a Three.js and Angular learning project.
